@@ -1,16 +1,52 @@
-# React + Vite
+# React Infinite Scroll Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight and efficient infinite scrolling implementation built with React and Vite.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Infinite Scrolling**: Automatically loads and renders more users as you scroll to the bottom of the page.
+- **Intersection Observer API**: Uses modern, performant web APIs to detect when the user has scrolled to the last element.
+- **Data Mocking**: Integrates seamlessly with JSONPlaceholder to simulate network requests and data fetching.
+- **Responsive & Clean UI**: Simple, centered, and mobile-friendly UI styling out of the box.
 
-## React Compiler
+## 🛠️ Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19**
+- **Vite**
+- **Intersection Observer API**
+- **Vanilla CSS**
 
-## Expanding the ESLint configuration
+## 📦 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/abhishekabhi123/infinite-scroll.git
+   ```
+2. Navigate into the project directory:
+   ```bash
+   cd infinite-scroll
+   ```
+3. Install the dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running Locally
+
+Start the Vite development server:
+```bash
+npm run dev
+```
+Open your browser and visit `http://localhost:5173/` to see the application in action.
+
+## 🧠 How It Works
+
+This project demonstrates two different approaches to infinite scrolling (found in the commit history):
+1. **Window Scroll Event**: Calculating `window.innerHeight + window.scrollY` against `document.documentElement.scrollHeight`.
+2. **Intersection Observer (Current)**: Attaching a `ref` to the very last element in the rendered list. When that element intersects with the viewport, it triggers the observer to fetch the next page of data. This is generally much more performant than listening to window scroll events!
